@@ -18,11 +18,11 @@ export const PreferencesEditor = ({ preferences, onChange }: Props) => {
   const nextAppearance = useCallback((theme?: Theme) => {
     if (theme === 'light') {
       return 'dark';
-    } else if (theme === 'dark') {
-      return 'sepia';
-    } else {
-      return 'light';
     }
+    if (theme === 'dark') {
+      return 'sepia';
+    }
+    return 'light';
   }, []);
 
   return (
